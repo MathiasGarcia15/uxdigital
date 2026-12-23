@@ -99,7 +99,24 @@
 
   // Espacio para la curva: la sección de abajo sube y gana ese espacio arriba; la de arriba deja aire abajo.
   function waveHeight() { return parseFloat(getComputedStyle(root).getPropertyValue('--wv-h')) || 70; }
+  // La línea se dibuja con trazos medidos en «largo de la curva» (pathLength=1), pero el grosor no se estira
+  // (non-scaling-stroke) y el navegador mide esos trazos en la pantalla: en pantallas de más de 1440 px la línea
+  // quedaba cortada. --wv-k es cuánto más larga es la curva en pantalla; los trazos se multiplican por eso.
+  function fitDash() {
+    all('.wv-line svg').forEach(function (svg) {
+      var path = svg.querySelector('path'), r = svg.getBoundingClientRect();
+      if (!path || !r.width || !path.getTotalLength) return;
+      var sx = r.width / 1440, sy = r.height / 100, len = path.getTotalLength(), screen = 0, prev = null;
+      for (var i = 0; i <= 80; i++) {
+        var pt = path.getPointAtLength(len * i / 80), q = [pt.x * sx, pt.y * sy];
+        if (prev) screen += Math.hypot(q[0] - prev[0], q[1] - prev[1]);
+        prev = q;
+      }
+      svg.style.setProperty('--wv-k', Math.max(1, screen / len * 1.04).toFixed(3));
+    });
+  }
   function fitWaves() {
+    fitDash();
     var h = waveHeight();
     pairs.forEach(function (p) {
       if (p.b.dataset.padTop === undefined) p.b.dataset.padTop = parseFloat(getComputedStyle(p.b).paddingTop) || 0;
@@ -138,7 +155,12 @@
         ioWipe.unobserve(entry.target);
       });
     }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    watched.forEach(function (el) { (el.classList.contains('mo-wipe') ? ioWipe : io).observe(el); });
+    // Los bloques más altos que la pantalla (p. ej. la política de privacidad) nunca llegan a verse en un 12 %:
+    // también entran apenas asoman.
+    watched.forEach(function (el) {
+      var tall = el.getBoundingClientRect().height > window.innerHeight * 0.6;
+      (el.classList.contains('mo-wipe') || tall ? ioWipe : io).observe(el);
+    });
   } else {
     watched.forEach(function (el) { el.classList.add('is-in'); });
     all('.wv-line').forEach(function (el) { el.classList.add('is-in'); });

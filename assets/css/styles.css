@@ -413,12 +413,12 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
 .wv-line { position: relative; height: 0; z-index: 30; pointer-events: none; }
 .wv-line svg { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--wv-h); overflow: visible; filter: drop-shadow(0 0 3px var(--wv-glow)) drop-shadow(0 0 9px var(--wv-glow)); }
 .wv-line path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.wv-line__glow { stroke: var(--wv-glow); stroke-width: 7; opacity: .55; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1); }
-.wv-line__core { stroke: var(--wv-core); stroke-width: 2.4; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1); }
+.wv-line__glow { stroke: var(--wv-glow); stroke-width: 7; opacity: .55; stroke-dasharray: var(--wv-k, 1) var(--wv-k, 1); stroke-dashoffset: var(--wv-k, 1); transition: stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1); }
+.wv-line__core { stroke: var(--wv-core); stroke-width: 2.4; stroke-dasharray: var(--wv-k, 1) var(--wv-k, 1); stroke-dashoffset: var(--wv-k, 1); transition: stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1); }
 .wv-line.is-in .wv-line__glow, .wv-line.is-in .wv-line__core { stroke-dashoffset: 0; }
-.wv-line__spark { stroke: #fff; stroke-width: 4; stroke-dasharray: .07 1.93; stroke-dashoffset: .07; opacity: 0; animation: mo-spark 5.5s cubic-bezier(.45,0,.55,1) infinite; }
+.wv-line__spark { stroke: #fff; stroke-width: 4; stroke-dasharray: calc(.07 * var(--wv-k, 1)) calc(1.93 * var(--wv-k, 1)); stroke-dashoffset: calc(.07 * var(--wv-k, 1)); opacity: 0; animation: mo-spark 5.5s cubic-bezier(.45,0,.55,1) infinite; }
 .wv-line.is-in .wv-line__spark { opacity: 1; }
-@keyframes mo-spark { from { stroke-dashoffset: .07; } to { stroke-dashoffset: -1; } }
+@keyframes mo-spark { from { stroke-dashoffset: calc(.07 * var(--wv-k, 1)); } to { stroke-dashoffset: calc(-1 * var(--wv-k, 1)); } }
 
 .mo .reveal { opacity: 0; transform: translateX(-56px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1), clip-path 1s cubic-bezier(.7,0,.2,1), filter .8s ease; }
 .mo .reveal.mo-wipe { transform: translateX(-18px); clip-path: inset(-40px 99% -40px -40px); }
@@ -499,6 +499,27 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
   .wv-line__glow, .wv-line__core { stroke-dashoffset: 0; }
   .bh__slides img { transition: none; }
 }
+
+/* WhatsApp con su logo oficial (2026-12-23): relleno y centrado en el botón flotante, el saludo y los botones */
+.wa-ico { fill: currentColor !important; stroke: none !important; }
+.wa-float { color: #fff; }
+.wa-float .wa-ico { width: 34px; height: 34px; display: block; }
+.fx-greet__title .wa-ico { color: #25d366; }
+@media (max-width: 640px) { .wa-float .wa-ico { width: 30px; height: 30px; } }
+
+/* Botón de Google en la barra superior (2026-12-23) */
+.topbar__end { display: flex; align-items: center; gap: 10px; }
+.tb-google { background: #fff; color: #202124 !important; padding: 4px 12px 4px 6px; border-radius: 999px; font-weight: 600; font-size: .8rem; line-height: 1; transition: transform .2s, box-shadow .2s; }
+.tb-google:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.topbar .tb-google svg { width: 20px; height: 20px; stroke: none; border-radius: 50%; background: #fff; }
+@media (max-width: 640px) { .topbar__in { justify-content: space-between !important; } .tb-google span { font-size: .76rem; } }
+
+/* Las cintas que corren (beneficios) no usan la entrada: si no, parte de los ítems quedaba invisible al dar la vuelta */
+.mo .ixm .reveal { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+
+/* Pantallas grandes (2026-12-23): más ancho útil y letra un poco mayor */
+@media (min-width: 1800px) { :root { --wrap: 1440px; } html { font-size: 17px; } }
+@media (min-width: 2300px) { :root { --wrap: 1680px; } html { font-size: 18.5px; } }
 
 
 /* ===== Interacción de los bloques (2026-12-22, interact.js): ningún grupo de recuadros queda quieto ===== */
@@ -662,6 +683,10 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
 .testis.ixf .ixf__media { min-height: 360px; }
 .testis.ixf .ixf__media img { object-position: center 20%; }
 .testis .ixf__body { gap: 10px; }
+.testis.ixf .ixf__body h3 { font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.15; }
+.testis.ixf .ixf__body p { font-size: .94rem; line-height: 1.55; }
+.testis.ixf .testi__who b { font-size: clamp(1.2rem, 1.7vw, 1.55rem); }
+.testis.ixf .testi__who small { font-size: .8rem; }
 .bh__in > * { animation: bh-in .9s cubic-bezier(.2,.7,.2,1) both; }
 .bh__in > :nth-child(2) { animation-delay: .12s; } .bh__in > :nth-child(3) { animation-delay: .24s; } .bh__in > :nth-child(4) { animation-delay: .36s; } .bh__in > :nth-child(5) { animation-delay: .48s; }
 @keyframes bh-in { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }

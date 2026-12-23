@@ -34,9 +34,11 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+        // Basta un 12 % visible; los bloques más altos que la pantalla entran apenas asoman.
+        var tall = entry.boundingClientRect.height > window.innerHeight * 0.6;
+        if (entry.isIntersecting && (tall || entry.intersectionRatio >= 0.12)) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: [0, 0.12], rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('is-in'); });
