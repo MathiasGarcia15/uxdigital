@@ -4,7 +4,7 @@ Sitio estático (HTML, CSS y JavaScript, sin compilación) de UXDigital, unidad 
 Rehecho el 2026-12-23 con la estructura de Perú Técnicos y Studio Lima 4K, pero con los colores, tipografías, textos e imágenes de uxdigital.pe.
 
 ## Páginas
-- `index.html`: portada con fotos que se van cambiando, servicios (carrusel 3D), clientes, testimonios, nosotros, convocatoria (postulación) y contacto.
+- `index.html`: portada con fotos que se van cambiando, servicios (carrusel 3D), clientes, testimonios, nosotros, «Trabaja con nosotros» y contacto.
 - Una página por servicio, en la misma dirección que tenía la web anterior (para no perder posicionamiento):
   - `branding-e-identidad-de-marca/index.html`: Identidad de Marca
   - `gestion-de-redes/index.html`: Gestión de Redes
@@ -25,9 +25,9 @@ Cualquier hosting estático sirve: Vercel, Netlify o cPanel. En Vercel, importar
 El dominio uxdigital.pe todavía apunta a la web anterior (WordPress); hay que cambiarlo cuando se apruebe esta versión.
 
 ## Formularios
-No usan servidor. Al enviar, abren WhatsApp (+51936688382) con el mensaje armado:
+Cotizar no usa servidor: abre WhatsApp (+51936688382) con el mensaje armado. Postular sí envía al CRM:
 - **Cotiza aquí** (`#contacto`): nombre, empresa, celular, correo, servicio y mensaje.
-- **Postula aquí** (`#convocatoria`): nombre, celular, correo, ciudad, puesto y experiencia; el CV se adjunta en el chat de WhatsApp.
+- **Trabaja con nosotros** (`#trabaja-con-nosotros`, `assets/js/jobs.js`): el mismo formulario que «Forma parte de nuestro equipo» de pluxore.pe. La postulación y el CV (PDF o Word, hasta 5 MB) se guardan en el CRM de Pluxore (Usuarios y Permisos › Web, columna Web).
 
 El número está en `data-wa` de cada formulario y en los enlaces `wa.me`.
 
