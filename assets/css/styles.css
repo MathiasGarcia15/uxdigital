@@ -693,3 +693,10 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
 .sv-why__media--cut img { aspect-ratio: auto; object-fit: contain; box-shadow: none; border-radius: 0; filter: drop-shadow(0 26px 30px rgba(0,0,0,.25)); }
 .sv-why__media--cut { position: relative; }
 .sv-why__media--cut::before { content: ""; position: absolute; inset: 12% 4% 0; z-index: -1; border-radius: 50%; background: radial-gradient(circle at 40% 40%, var(--accent), var(--primary) 72%); animation: blob 12s ease-in-out infinite alternate; }
+
+/* Perfil de Google Business: solo el ícono (2026-12-24) */
+.tb-google.tb-gbp { background: none; padding: 0; border-radius: 8px; display: inline-flex; }
+.tb-gbp:hover { box-shadow: none; }
+.tb-gbp:hover .tb-gbp-ico { transform: scale(1.08); }
+.topbar .tb-google.tb-gbp .tb-gbp-ico, .tb-gbp .tb-gbp-ico { stroke: none; background: none; border-radius: 0; }
+.topbar .tb-google.tb-gbp .tb-gbp-ico, .tb-gbp .tb-gbp-ico { width: 32px; height: 32px; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); transition: transform .2s; }
