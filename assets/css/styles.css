@@ -700,3 +700,18 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
 .tb-gbp:hover .tb-gbp-ico { transform: scale(1.08); }
 .topbar .tb-google.tb-gbp .tb-gbp-ico, .tb-gbp .tb-gbp-ico { stroke: none; background: none; border-radius: 0; }
 .topbar .tb-google.tb-gbp .tb-gbp-ico, .tb-gbp .tb-gbp-ico { width: 32px; height: 32px; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); transition: transform .2s; }
+
+/* Google Business con líneas blancas, como las demás redes (2026-12-26) */
+.tb-google.tb-gbp { width: 30px; height: 30px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; background: none; color: #fff !important; box-shadow: none; }
+.tb-google.tb-gbp:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); box-shadow: none; }
+.topbar .tb-google.tb-gbp .tb-gbp-ico, .tb-gbp .tb-gbp-ico, .social .tb-gbp-ico { width: 17px; height: 17px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; background: none; border-radius: 0; filter: none; }
+.tb-gbp:hover .tb-gbp-ico { transform: none; }
+
+/* Testimonios en el celular (2026-12-26): foto arriba y texto a todo el ancho (antes quedaban en dos columnas angostas) */
+@media (max-width: 760px) {
+  .testis.ixf .ixf__item { grid-template-columns: 1fr !important; gap: 14px; }
+  .testis.ixf .ixf__media { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+  .testis.ixf .ixf__body h3 { font-size: 1.25rem !important; line-height: 1.2; }
+  .testis.ixf .ixf__body p { font-size: .92rem; line-height: 1.55; }
+  .testis.ixf .testi__who b { font-size: 1.1rem; }
+}
