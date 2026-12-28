@@ -98,6 +98,11 @@
         var f = form.elements[k];
         if (f && f.value && f.value.trim()) lines.push(labels[k] + ': ' + f.value.trim());
       });
+      // Campos agregados desde el panel de webs (data-label).
+      form.querySelectorAll('[data-label]').forEach(function (f) {
+        var v = f.type === 'checkbox' ? (f.checked ? 'Sí' : '') : (f.value || '').trim();
+        if (v) lines.push(f.getAttribute('data-label') + ': ' + v);
+      });
       if (form.hasAttribute('data-cv')) lines.push('', 'Adjunto mi CV en este chat.');
       window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });

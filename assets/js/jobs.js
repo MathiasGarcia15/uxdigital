@@ -37,8 +37,8 @@
         if (empty) { mark(f); bad.push(f); }
       });
       var el = form.elements;
-      if (el.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim())) { mark(el.email); bad.push(el.email); }
-      if (el.phone.value.trim() && !/^[+\d\s()-]{6,20}$/.test(el.phone.value.trim())) { mark(el.phone); bad.push(el.phone); }
+      if (el.email && el.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim())) { mark(el.email); bad.push(el.email); }
+      if (el.phone && el.phone.value.trim() && !/^[+\d\s()-]{6,20}$/.test(el.phone.value.trim())) { mark(el.phone); bad.push(el.phone); }
       var file = el.cv && el.cv.files && el.cv.files[0];
       if (file && file.size > MAX_CV) { mark(el.cv); bad.push(el.cv); error.textContent = 'El CV pesa más de 5 MB.'; }
       else if (file && !/\.(pdf|docx?)$/i.test(file.name)) { mark(el.cv); bad.push(el.cv); error.textContent = 'El CV debe ser PDF o Word.'; }
@@ -54,6 +54,13 @@
       ['name', 'document', 'city', 'email', 'phone', 'position', 'modality'].forEach(function (k) {
         if (el[k] && el[k].value.trim()) body.append(k, el[k].value.trim());
       });
+      var extra = [];
+      // Campos agregados desde el panel de webs (data-label): van juntos en «message».
+      form.querySelectorAll('[data-label]').forEach(function (f) {
+        var v = f.type === 'checkbox' ? (f.checked ? 'Sí' : '') : (f.value || '').trim();
+        if (v) extra.push(f.getAttribute('data-label') + ': ' + v);
+      });
+      if (extra.length) body.append('message', extra.join('\n').slice(0, 3000));
       if (file) body.append('cv', file);
       body.append('website', el.website ? el.website.value : '');
 
