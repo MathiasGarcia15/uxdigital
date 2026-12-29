@@ -1,0 +1,47 @@
+/* Libro de Reclamaciones (2026-12-28): la hoja virtual de la Ley N.° 29571. El color de la web llega en --lr. */
+.lr { --lr-ink: #1a1e2b; --lr-muted: #5d6475; --lr-line: #e2e5ee; --lr-soft: color-mix(in srgb, var(--lr, #0b3d91) 8%, #fff); color: var(--lr-ink); }
+.lr [hidden] { display: none !important; }
+.lr .lr-form::before, .lr .lr-form::after, .lr h2::before, .lr h2::after { content: none !important; display: none !important; }
+.lr h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--lr-ink); }
+.lr-intro { margin: 0 0 22px; color: var(--lr-muted); }
+.lr-provider { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px; margin: 0 0 26px; padding: 16px 18px; border: 1px solid var(--lr-line); border-radius: 14px; background: var(--lr-soft); }
+.lr-provider div { display: grid; gap: 2px; }
+.lr-provider span { color: var(--lr-muted); font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.lr-provider b { font-size: .95rem; }
+.lr .lr-form { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--lr-ink); gap: 22px; }
+.lr fieldset { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--lr-line); border-radius: 16px; }
+.lr legend { padding: 0 8px; font-weight: 700; font-size: 1rem; color: var(--lr, #0b3d91); }
+.lr .lr-form label { color: var(--lr-ink); }
+.lr .lr-form input:not([type=checkbox]):not([type=radio]), .lr .lr-form select, .lr .lr-form textarea { border: 2px solid var(--lr-line); background: #fff; color: var(--lr-ink); }
+.lr .lr-form input:focus, .lr .lr-form select:focus, .lr .lr-form textarea:focus { border-color: var(--lr, #0b3d91); }
+.lr-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; border: 0; }
+.lr-seg label { position: relative; display: block !important; cursor: pointer; }
+.lr-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.lr-seg span { display: grid; gap: 3px; height: 100%; padding: 12px 14px; border: 2px solid var(--lr-line); border-radius: 12px; background: #fff; transition: border-color .2s, background .2s; }
+.lr-seg span b { font-size: .98rem; }
+.lr-seg span small { color: var(--lr-muted); font-weight: 400; font-size: .8rem; line-height: 1.35; }
+.lr-seg input:checked + span { border-color: var(--lr, #0b3d91); background: var(--lr-soft); }
+.lr-seg input:focus-visible + span { outline: 3px solid var(--lr, #0b3d91); outline-offset: 2px; }
+.lr-seg.is-invalid span { border-color: #d92d20; background: #fff5f4; }
+.lr .check span { color: var(--lr-ink); }
+.lr .check a { color: var(--lr, #0b3d91); }
+.lr-count { justify-self: end; margin-top: -8px; color: var(--lr-muted); font-size: .78rem; font-weight: 400; }
+.lr .btn { justify-self: stretch; }
+.lr-done { padding: 22px; border: 2px solid #9fd8b6; border-radius: 16px; background: #effaf3; }
+.lr-done h2 { color: #146c3a; }
+.lr-done dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 14px 0; }
+.lr-done dt { color: var(--lr-muted); }
+.lr-done dd { margin: 0; font-weight: 700; }
+.lr-done p { margin: 8px 0 0; }
+.lr-done .lr-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.lr-notes { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--lr-line); color: var(--lr-muted); font-size: .88rem; }
+.lr-notes p { margin: 0 0 8px; }
+@media (max-width: 640px) {
+  .lr fieldset { padding: 14px; }
+  .lr .form__row { grid-template-columns: 1fr; }
+  .lr-seg { grid-template-columns: 1fr; }
+}
+@media print {
+  .topbar, .header, .footer, .fx-benefits, .legal-hero, .lr-actions, .lr-notes, .back, #cookie-bar, .cookie { display: none !important; }
+  .legal { padding: 0 !important; background: #fff !important; }
+}
