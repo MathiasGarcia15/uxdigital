@@ -68,7 +68,7 @@
     if (pre && selPre && Array.prototype.some.call(selPre.options, function (o) { return o.text === pre; })) selPre.value = pre;
   } catch (e) {}
 
-  // Formularios (contacto y postulación): arman el mensaje y abren WhatsApp. No se envía nada a ningún servidor.
+  // Formularios (contacto y postulación): arman el mensaje y abren WhatsApp. La cotización también se guarda en el CRM.
   var labels = { nombre: 'Nombre', empresa: 'Empresa', telefono: 'Teléfono', correo: 'Correo', ciudad: 'Ciudad o distrito', puesto: 'Puesto', servicio: 'Servicio', mensaje: 'Detalle' };
   document.querySelectorAll('form[data-wa]').forEach(function (form) {
     var error = form.querySelector('.form__error');
@@ -104,6 +104,14 @@
         if (v) lines.push(f.getAttribute('data-label') + ': ' + v);
       });
       if (form.hasAttribute('data-cv')) lines.push('', 'Adjunto mi CV en este chat.');
+      // También queda en el CRM de Pluxore (2026-12-29): se envía sin esperar y WhatsApp se abre igual.
+      try {
+        var crmApi = String(window.PLUXORE_API || 'https://api.pluxore.pe/api').replace(/\/$/, '');
+        var val = function (k) { var f = form.elements[k]; return f && f.value ? String(f.value).trim() : ''; };
+        var crm = { name: val('nombre'), phone: val('telefono'), email: val('correo'), service: val('servicio') || 'Cotización', message: lines.slice(2).join('\n'), website: '' };
+        ['name', 'phone', 'email'].forEach(function (k) { if (!crm[k]) delete crm[k]; });
+        fetch(crmApi + '/landing/contactos', { method: 'POST', keepalive: true, body: JSON.stringify(crm), headers: { Accept: 'application/json', 'Content-Type': 'application/json' } }).catch(function () {});
+      } catch (err) { /* sin CRM sigue WhatsApp */ }
       window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
   });

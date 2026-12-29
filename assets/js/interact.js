@@ -166,7 +166,53 @@
     next.addEventListener('click', function () { go(idx + 1); });
     // Tocar una tarjeta de costado la trae al centro (no abre el enlace).
     items.forEach(function (a, i) { a.addEventListener('click', function (e) { if (i !== idx) { e.preventDefault(); go(i); } }); });
-    swipe(stage, function () { go(idx + 1); }, function () { go(idx - 1); });
+    // Arrastrar con el mouse o el dedo (2026-12-29): las tarjetas siguen al puntero y, al soltar, queda al centro la
+    // más cercana (un arrastre corto también pasa a la siguiente).
+    var drag = null, dragged = false;
+    function place(shift) {
+      items.forEach(function (a, i) {
+        var d = i - idx - shift;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        var ad = Math.abs(d);
+        a.style.setProperty('--d', d.toFixed(3));
+        a.style.setProperty('--ad', Math.min(ad, 2).toFixed(3));
+        a.style.zIndex = String(20 - Math.round(ad));
+        a.classList.toggle('is-far', ad > 1.5);
+      });
+    }
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, w: Math.max(items[idx].offsetWidth * 0.86, 200), on: false, id: e.pointerId };
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on) {
+        if (Math.abs(dx) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        drag.on = true;
+        box.classList.add('is-drag');
+        try { stage.setPointerCapture(drag.id); } catch (err) { /* sin captura */ }
+      }
+      e.preventDefault();
+      place(-dx / drag.w);
+    });
+    function release(e) {
+      if (!drag) return;
+      var on = drag.on, dx = e ? e.clientX - drag.x : 0, w = drag.w;
+      drag = null;
+      box.classList.remove('is-drag');
+      if (!on) return;
+      dragged = true;
+      var steps = Math.round(-dx / w);
+      if (steps === 0 && Math.abs(dx) > 45) steps = dx < 0 ? 1 : -1;
+      go(idx + steps);
+    }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', function () { release(null); });
+    stage.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
     box.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
