@@ -733,3 +733,26 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
 .section--map .map iframe { display: block; width: 100%; height: 420px; border: 0; }
 .map__link { color: var(--primary); font-weight: 600; white-space: nowrap; }
 @media (max-width: 720px) { .section--map .map iframe { height: 320px; } }
+
+/* Apartados del menú y celular (2026-12-29): en celular y tablet, en los bloques de dos columnas va primero el texto y
+   después la foto, más contenida (antes la foto llenaba la pantalla y el título quedaba abajo). Sin desborde lateral. */
+html, body { overflow-x: clip; }
+@media (max-width: 960px) {
+  .split > .split__media { order: 2; width: min(100%, 460px); margin-inline: auto; }
+}
+/* Laptops (escritorio de poca altura): menos relleno y el carrusel más cerca de su título, para que el apartado entre en
+   la pantalla al tocarlo en el menú. */
+@media (min-width: 961px) and (max-height: 860px) {
+  .section { padding-block: 84px; }
+  .head { margin-bottom: 32px; }
+  .ixf { padding-top: 6px; }
+  .ixf__stage { padding-top: 14px; }
+}
+/* Celulares chicos: el título de portada entra en el ancho (en MORE BTL «COBRAN VIDA.» se salía a 360 px). */
+@media (max-width: 420px) { .bh h1 { font-size: clamp(2rem, 9.4vw, 2.6rem); } }
+/* Saludo de WhatsApp en celular (2026-12-29): más compacto, para no tapar el botón principal de la portada. */
+@media (max-width: 600px) {
+  .fx-greet .fx-greet__text { display: none; }
+  .fx-greet { right: 14px; bottom: 84px; width: auto; max-width: calc(100vw - 28px); padding: 12px 14px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45; }
+  .fx-greet .btn, .fx-greet a { padding-block: 8px; font-size: 13px; }
+}
