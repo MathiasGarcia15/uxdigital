@@ -182,8 +182,7 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
 .logos__list { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
 .logos__list li { flex: 0 0 190px; height: 120px; display: grid; place-items: center; padding: 14px 18px; background: var(--paper); border-radius: 18px; transition: transform .3s, box-shadow .3s; }
 .logos__list li:hover { transform: translateY(-6px); box-shadow: 0 18px 30px -18px var(--primary); }
-.logos__list img { max-width: 100%; max-height: 92px; width: auto; height: auto; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: .8; transition: filter .3s, opacity .3s; }
-.logos__list li:hover img { filter: none; opacity: 1; }
+.logos__list img { max-width: 100%; max-height: 92px; width: auto; height: auto; object-fit: contain; }
 .ixm .logos__list > li, .ixm .ixm__track.logos__list > li { flex: 0 0 190px; }
 
 /* Testimonios (carrusel 3D) */
