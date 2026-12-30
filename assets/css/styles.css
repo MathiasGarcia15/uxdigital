@@ -726,7 +726,7 @@ a.svc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius
 .ixf.is-drag .ixf__item { transition: none !important; }
 .fx-libro { display: inline-block; margin-top: 18px; border-radius: 6px; overflow: hidden; line-height: 0; box-shadow: 0 8px 18px -8px rgba(0,0,0,.45); transition: transform .2s; }
 .fx-libro:hover { transform: translateY(-2px); }
-.fx-libro img { display: block; width: 150px; height: auto; }
+.fx-libro img { display: block; width: 116px; height: auto; }
 
 /* Mapa de la oficina (2026-12-29), como en Perú Técnicos y Studio Lima 4K. */
 .section--map .map { margin-top: 32px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 50px -30px var(--primary); }
